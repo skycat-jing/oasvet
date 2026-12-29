@@ -1,0 +1,18 @@
+{
+  "swagger": "2.0",
+  "info": {"title": "Legacy API", "version": "1.0"},
+  "host": "legacy.example.com",
+  "schemes": ["http"],
+  "securityDefinitions": {
+    "token": {"type": "apiKey", "name": "token", "in": "query"},
+    "basic": {"type": "basic"}
+  },
+  "paths": {
+    "/ping": {
+      "get": {
+        "operationId": "ping",
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  }
+}

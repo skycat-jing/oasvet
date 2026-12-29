@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Inventory API
+  version: 1.0.0
+servers:
+  - url: http://api.example.com/v1
+security:
+  - ApiKeyQuery: []
+paths:
+  /items:
+    get:
+      operationId: listItems
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: listItems
+      responses:
+        '200':
+          description: OK
+      security: []
+  /items/{itemId}:
+    get:
+      operationId: getItem
+      parameters:
+        - name: itemId
+          in: path
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /orders/{orderId}:
+    get:
+      operationId: getOrder
+      responses:
+        '200':
+          description: OK
+components:
+  securitySchemes:
+    ApiKeyQuery:
+      type: apiKey
+      in: query
+      name: api_key
+    BasicAuth:
+      type: http
+      scheme: basic
+    LegacyOAuth:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: http://auth.example.com/authorize
+          scopes: {}
+        password:
+          tokenUrl: http://auth.example.com/token
+          scopes: {}
